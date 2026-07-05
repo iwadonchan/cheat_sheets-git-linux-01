@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & Linux コマンドチートシート</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Beginner Command Guide</p>
+      <h1>Git & Linux コマンドチートシート</h1>
+      <p class="lead">
+        GitHubへコードを置くまでの基本操作と、Linuxでフォルダ移動・ファイル操作をするときによく使うコマンドをまとめました。
+      </p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="quick-panel" aria-labelledby="quick-title">
+      <div>
+        <h2 id="quick-title">最初に覚える流れ</h2>
+        <p>ローカルで作ったフォルダをGit管理し、GitHubのリモートリポジトリへ送る基本の順番です。</p>
+      </div>
+      <ol class="flow-list">
+        <li><code>git init</code></li>
+        <li><code>git add .</code></li>
+        <li><code>git commit -m "first commit"</code></li>
+        <li><code>git remote add origin URL</code></li>
+        <li><code>git push -u origin main</code></li>
+      </ol>
+    </section>
+
+    <section class="cheatsheet" aria-label="コマンド一覧">
+      <div class="tabs" role="tablist" aria-label="チートシートカテゴリ">
+        <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="git-panel" id="git-tab" data-tab="git">Git / GitHub</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="linux-panel" id="linux-tab" data-tab="linux">Linux</button>
+      </div>
+
+      <section class="tab-panel is-active" id="git-panel" role="tabpanel" aria-labelledby="git-tab" data-panel="git">
+        <div class="section-heading">
+          <p class="eyebrow">Git Basics</p>
+          <h2>GitHub連携の基本</h2>
+          <p>「変更を記録する」「GitHubのリポジトリとつなぐ」「リモートへ送る」ための初歩的なコマンドです。</p>
+        </div>
+
+        <div class="command-grid">
+          <article class="command-card">
+            <div class="card-top">
+              <h3>Git管理を開始</h3>
+              <button class="copy-button" type="button" data-copy="git init">Copy</button>
+            </div>
+            <code>git init</code>
+            <p>今いるフォルダをGitで管理できる状態にします。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>変更をステージへ追加</h3>
+              <button class="copy-button" type="button" data-copy="git add .">Copy</button>
+            </div>
+            <code>git add .</code>
+            <p>現在のフォルダ以下の変更を、次のコミット対象に追加します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>変更を記録</h3>
+              <button class="copy-button" type="button" data-copy='git commit -m "first commit"'>Copy</button>
+            </div>
+            <code>git commit -m "first commit"</code>
+            <p>ステージに追加した変更を、メッセージ付きで履歴に保存します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>状態を確認</h3>
+              <button class="copy-button" type="button" data-copy="git status">Copy</button>
+            </div>
+            <code>git status</code>
+            <p>変更済みファイル、ステージ済みファイル、現在のブランチを確認します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>ブランチ名をmainへ</h3>
+              <button class="copy-button" type="button" data-copy="git branch -M main">Copy</button>
+            </div>
+            <code>git branch -M main</code>
+            <p>最初のブランチ名をGitHubでよく使う <span>main</span> に変更します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>リモートを登録</h3>
+              <button class="copy-button" type="button" data-copy="git remote add origin https://github.com/USER/REPO.git">Copy</button>
+            </div>
+            <code>git remote add origin https://github.com/USER/REPO.git</code>
+            <p>GitHub上のリポジトリURLを <span>origin</span> という名前で登録します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>登録先を確認</h3>
+              <button class="copy-button" type="button" data-copy="git remote -v">Copy</button>
+            </div>
+            <code>git remote -v</code>
+            <p><span>origin</span> がどのGitHubリポジトリURLを指しているか確認します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>GitHubへ送信</h3>
+              <button class="copy-button" type="button" data-copy="git push -u origin main">Copy</button>
+            </div>
+            <code>git push -u origin main</code>
+            <p>ローカルの <span>main</span> ブランチをGitHubの <span>origin</span> へ送ります。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="linux-panel" role="tabpanel" aria-labelledby="linux-tab" data-panel="linux" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Linux Basics</p>
+          <h2>移動とファイル操作</h2>
+          <p>ターミナルで場所を移動したり、ファイルやフォルダを扱ったりするための基本コマンドです。</p>
+        </div>
+
+        <div class="command-grid">
+          <article class="command-card">
+            <div class="card-top">
+              <h3>今いる場所を表示</h3>
+              <button class="copy-button" type="button" data-copy="pwd">Copy</button>
+            </div>
+            <code>pwd</code>
+            <p>現在作業しているフォルダの場所を表示します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>中身を一覧表示</h3>
+              <button class="copy-button" type="button" data-copy="ls">Copy</button>
+            </div>
+            <code>ls</code>
+            <p>今いるフォルダの中にあるファイルやフォルダを表示します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>詳しく一覧表示</h3>
+              <button class="copy-button" type="button" data-copy="ls -la">Copy</button>
+            </div>
+            <code>ls -la</code>
+            <p>隠しファイルも含めて、権限や更新日時つきで表示します。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>フォルダへ移動</h3>
+              <button class="copy-button" type="button" data-copy="cd folder-name">Copy</button>
+            </div>
+            <code>cd folder-name</code>
+            <p>指定したフォルダへ移動します。ひとつ上へ戻るときは <span>cd ..</span> を使います。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>フォルダを作成</h3>
+              <button class="copy-button" type="button" data-copy="mkdir folder-name">Copy</button>
+            </div>
+            <code>mkdir folder-name</code>
+            <p>新しいフォルダを作ります。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>空ファイルを作成</h3>
+              <button class="copy-button" type="button" data-copy="touch index.html">Copy</button>
+            </div>
+            <code>touch index.html</code>
+            <p>空のファイルを作ります。既存ファイルの場合は更新日時が変わります。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>コピー</h3>
+              <button class="copy-button" type="button" data-copy="cp before.txt after.txt">Copy</button>
+            </div>
+            <code>cp before.txt after.txt</code>
+            <p>ファイルをコピーします。フォルダをコピーする場合は <span>cp -r</span> を使います。</p>
+          </article>
+
+          <article class="command-card">
+            <div class="card-top">
+              <h3>移動・名前変更</h3>
+              <button class="copy-button" type="button" data-copy="mv old-name.txt new-name.txt">Copy</button>
+            </div>
+            <code>mv old-name.txt new-name.txt</code>
+            <p>ファイルやフォルダを移動します。同じ場所で実行すると名前変更になります。</p>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>まずはコマンドをひとつずつ実行し、<code>git status</code> と <code>pwd</code> で現在地を確認する習慣をつけましょう。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
